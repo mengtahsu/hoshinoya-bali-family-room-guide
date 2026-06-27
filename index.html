@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>虹夕諾雅峇里島：Soka vs Bulan 家庭住宿比較</title>
+  <style>
+    :root { --ink:#18201d; --muted:#68716c; --paper:#f5f2ea; --white:#fff; --green:#1f5a46; --aqua:#dcece8; --gold:#9a6a27; --rose:#984b50; --line:#d9d8d0; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif; line-height:1.55; letter-spacing:0; }
+    button, input { font:inherit; }
+    img { display:block; width:100%; }
+    .wrap { width:min(1080px,100%); margin:auto; padding:0 18px; }
+    header { min-height:76svh; display:grid; align-items:end; color:white; background:linear-gradient(0deg,rgba(11,24,18,.84),rgba(11,24,18,.08) 70%),url('assets/room-2-1.jpg') center/cover; }
+    .hero { padding:56px 0 44px; }
+    .eyebrow { margin:0 0 10px; font-size:13px; font-weight:700; text-transform:uppercase; }
+    h1 { max-width:760px; margin:0; font-family:ui-serif,"Noto Serif TC",serif; font-size:clamp(36px,7vw,70px); line-height:1.08; font-weight:650; }
+    .hero p { max-width:650px; margin:18px 0 0; font-size:17px; }
+    nav { position:sticky; top:0; z-index:10; overflow:auto; display:flex; gap:6px; padding:10px 18px; background:rgba(245,242,234,.94); border-bottom:1px solid var(--line); backdrop-filter:blur(14px); }
+    nav a { flex:0 0 auto; padding:8px 12px; color:var(--ink); text-decoration:none; font-size:14px; font-weight:650; }
+    section { padding:52px 0; border-bottom:1px solid var(--line); }
+    h2 { margin:0 0 10px; font-family:ui-serif,"Noto Serif TC",serif; font-size:clamp(28px,5vw,44px); line-height:1.2; }
+    h3 { margin:0 0 8px; font-size:20px; }
+    .lead { max-width:720px; margin:0 0 28px; color:var(--muted); }
+    .verdict { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .panel { padding:22px; background:var(--white); border:1px solid var(--line); border-radius:8px; }
+    .panel.recommended { border-top:5px solid var(--green); }
+    .tag { display:inline-block; margin-bottom:12px; padding:4px 8px; color:var(--green); background:var(--aqua); border-radius:4px; font-size:12px; font-weight:750; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; margin:18px 0; background:var(--line); border:1px solid var(--line); }
+    .stat { min-width:0; padding:12px 8px; background:white; text-align:center; }
+    .stat b { display:block; font-size:18px; }
+    .stat span { color:var(--muted); font-size:12px; }
+    .tabs { display:flex; gap:8px; margin:0 0 22px; }
+    .tab { flex:1; padding:12px; color:var(--ink); background:transparent; border:1px solid var(--ink); border-radius:5px; font-weight:750; }
+    .tab.active { color:white; background:var(--green); border-color:var(--green); }
+    .room { display:none; }
+    .room.active { display:block; }
+    .gallery { display:grid; grid-template-columns:2fr 1fr 1fr; gap:8px; }
+    .gallery button { position:relative; padding:0; overflow:hidden; background:#ddd; border:0; border-radius:5px; cursor:zoom-in; aspect-ratio:4/3; }
+    .gallery button:first-child { grid-row:span 2; aspect-ratio:auto; }
+    .gallery img { height:100%; object-fit:cover; transition:transform .2s; }
+    .gallery button:active img { transform:scale(1.03); }
+    .caption { position:absolute; left:8px; bottom:8px; padding:3px 7px; color:white; background:rgba(0,0,0,.68); border-radius:3px; font-size:12px; }
+    .notes { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px; }
+    .callout { padding:16px; background:#edf4f1; border-left:4px solid var(--green); }
+    .callout.warn { background:#f8eeee; border-color:var(--rose); }
+    .sleep-map { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:22px; }
+    .floor { padding:18px; background:white; border:1px solid var(--line); border-radius:6px; }
+    .bed { display:flex; align-items:center; justify-content:center; min-height:76px; margin-top:10px; padding:12px; color:#fff; background:var(--green); border-radius:4px; text-align:center; font-weight:700; }
+    .bed.sofa { background:var(--gold); }
+    .risk-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .risk { padding:18px; background:white; border-top:4px solid var(--gold); }
+    .risk.high { border-color:var(--rose); }
+    .risk.low { border-color:var(--green); }
+    .certainty { display:block; margin-top:10px; color:var(--muted); font-size:12px; font-weight:700; }
+    .vote-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .check { display:flex; gap:12px; align-items:flex-start; margin:12px 0; padding:13px; background:#fafafa; border:1px solid var(--line); border-radius:5px; }
+    .check input { width:22px; height:22px; flex:0 0 auto; accent-color:var(--green); }
+    .score { margin-top:16px; padding:12px; color:white; background:var(--green); border-radius:5px; text-align:center; font-weight:750; }
+    .questions li { margin:10px 0; }
+    .source { color:var(--green); }
+    footer { padding:36px 0 70px; color:var(--muted); font-size:13px; }
+    dialog { width:min(900px,calc(100% - 20px)); padding:0; background:#111; border:0; border-radius:6px; }
+    dialog::backdrop { background:rgba(0,0,0,.86); }
+    dialog img { max-height:82svh; object-fit:contain; }
+    .close { position:absolute; top:8px; right:8px; width:42px; height:42px; color:white; background:rgba(0,0,0,.72); border:1px solid #777; border-radius:50%; font-size:25px; }
+    @media (max-width:700px) {
+      header { min-height:70svh; }
+      .verdict,.notes,.sleep-map,.vote-grid { grid-template-columns:1fr; }
+      .gallery { grid-template-columns:1fr 1fr; }
+      .gallery button:first-child { grid-column:span 2; grid-row:auto; aspect-ratio:4/3; }
+      .risk-grid { grid-template-columns:1fr; }
+      section { padding:42px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <p class="eyebrow">給我們一家四口的住宿討論</p>
+      <h1>Soka 一間住，還是加訂 Bulan？</h1>
+      <p>重點不是坪數，而是兩個青少年女兒願不願意睡一樓沙發床，以及她們能不能接受夜晚安靜、昏暗、靠近長泳池的環境。</p>
+    </div>
+  </header>
+  <nav aria-label="頁面導覽">
+    <a href="#answer">先看結論</a><a href="#photos">實景照片</a><a href="#sleep">睡法</a><a href="#worries">擔心什麼</a><a href="#vote">女兒投票</a><a href="#ask">問飯店</a>
+  </nav>
+
+  <main>
+    <section id="answer"><div class="wrap">
+      <h2>先看結論</h2>
+      <p class="lead">兩個方案都住得下，但「住得下」和「睡得舒服、安心」是兩回事。</p>
+      <div class="verdict">
+        <article class="panel"><span class="tag">省一間房</span><h3>全家四人住 Soka</h3><p>爸媽睡二樓 King，兩位女兒睡一樓由沙發改成的加床。全家在同一棟，安全感較高；代價是女兒沒有正式臥室，也可能在意一樓泳池動線與隱私。</p></article>
+        <article class="panel recommended"><span class="tag">睡眠品質較完整</span><h3>爸媽 Soka＋女兒 Bulan</h3><p>女兒有正式房間與單人床，空間品質更好。前提是飯店必須盡量安排相鄰或非常靠近，並確認她們能接受單獨住在安靜的園區。</p></article>
+      </div>
+    </div></section>
+
+    <section id="photos"><div class="wrap">
+      <h2>官方實景照片</h2>
+      <p class="lead">點照片可放大。以下皆為虹夕諾雅官網目前刊登的房型照片；宣傳照不等於實際房號與鋪床狀態。</p>
+      <div class="tabs" role="tablist"><button class="tab active" data-room="soka">Soka</button><button class="tab" data-room="bulan">Bulan</button></div>
+      <div class="room active" id="soka">
+        <div class="stats"><div class="stat"><b>1–4 人</b><span>官方定員</span></div><div class="stat"><b>187 m²</b><span>含室內外</span></div><div class="stat"><b>1 King</b><span>＋客廳沙發加床</span></div></div>
+        <div class="gallery">
+          <button data-full="assets/room-2-3.jpg"><img src="assets/room-2-3.jpg" alt="Soka 一樓客廳的灰色 L 型沙發與長椅"><span class="caption">最重要：女兒要睡的沙發區</span></button>
+          <button data-full="assets/room-2-1.jpg"><img src="assets/room-2-1.jpg" alt="Soka 兩層樓外觀與長泳池"><span class="caption">兩層樓＋泳池</span></button>
+          <button data-full="assets/room-2-2.jpg"><img src="assets/room-2-2.jpg" alt="Soka 二樓 King 臥床"><span class="caption">爸媽二樓臥室</span></button>
+        </div>
+        <div class="notes"><div class="callout"><b>照片可確認</b><br>一樓是有門窗的室內客廳，沙發區本身很寬；爸媽臥室在樓上。</div><div class="callout warn"><b>照片不能確認</b><br>官網沒有沙發鋪成兩張床後的照片，也未公布每張加床的實際寬度與床墊厚度。</div></div>
+      </div>
+      <div class="room" id="bulan">
+        <div class="stats"><div class="stat"><b>1–3 人</b><span>官方定員</span></div><div class="stat"><b>208 m²</b><span>含大露台</span></div><div class="stat"><b>3 Singles</b><span>210 × 105 cm</span></div></div>
+        <div class="gallery">
+          <button data-full="assets/bulan-2.jpg"><img src="assets/bulan-2.jpg" alt="Bulan 二樓三張單人床臥室"><span class="caption">女兒的正式床位</span></button>
+          <button data-full="assets/bulan-1.jpg"><img src="assets/bulan-1.jpg" alt="Bulan 一樓泳池畔戶外客廳"><span class="caption">一樓戶外客廳</span></button>
+          <button data-full="assets/bulan-3.jpg"><img src="assets/bulan-3.jpg" alt="Bulan 二樓露台與涼亭"><span class="caption">二樓露台</span></button>
+        </div>
+        <div class="notes"><div class="callout"><b>照片可確認</b><br>睡覺在二樓正式臥室，三張獨立單人床；不需要睡在泳池旁的一樓客廳。</div><div class="callout warn"><b>仍要注意</b><br>Bulan 是獨立 Villa。夜晚若與爸媽不在同一棟，心理距離會比實際步行距離更重要。</div></div>
+      </div>
+    </div></section>
+
+    <section id="sleep"><div class="wrap">
+      <h2>Soka 四人到底怎麼睡</h2>
+      <p class="lead">官方說法是「使用一樓客廳的沙發作為加床」，不是另一間雙床臥室。</p>
+      <div class="sleep-map"><div class="floor"><b>2F｜正式臥室</b><div class="bed">爸媽：210 × 210 cm King</div><p>有房門與完整臥房感，離一樓女兒仍在同一棟內。</p></div><div class="floor"><b>1F｜室內客廳</b><div class="bed sofa">女兒 A：沙發加床　｜　女兒 B：沙發加床</div><p>靠近泳池側；可以關門，但公開資料看不到鋪床後尺寸與遮光效果。</p></div></div>
+    </div></section>
+
+    <section id="worries"><div class="wrap">
+      <h2>我們真正要擔心的點</h2>
+      <p class="lead">這裡把已知事實與合理推測分開，方便討論時不把猜測講成定論。</p>
+      <div class="risk-grid">
+        <article class="risk high"><h3>沙發床舒適度</h3><p>青少年身高接近成人，連住多晚可能在意床寬、床墊接縫、腰背支撐，以及兩張床是否真的分開。</p><span class="certainty">需向飯店確認</span></article>
+        <article class="risk high"><h3>一樓隱私感</h3><p>長泳池是相連的水域，其他住客可能游經附近。雖然睡眠區在室內，女兒仍可能覺得「外面有人」。</p><span class="certainty">格局為已知；感受因人而異</span></article>
+        <article class="risk"><h3>夜間聲音</h3><p>水聲、蟲鳴、樹影或偶爾的外部動靜，在白天很療癒，夜裡可能被放大。</p><span class="certainty">依雨季、房號與個人敏感度而異</span></article>
+        <article class="risk"><h3>Bulan 單獨住宿</h3><p>不是房型可怕，而是獨立 Villa、低照度園區與爸媽不在同一棟，可能讓第一次單獨住的女兒不安。</p><span class="certainty">合理推測</span></article>
+        <article class="risk low"><h3>Bulan 睡眠品質</h3><p>正式臥室、正式單人床、睡眠區在二樓。就床位與睡覺的完整性，明顯優於 Soka 一樓沙發加床。</p><span class="certainty">官方格局與床型</span></article>
+        <article class="risk"><h3>相鄰房不能保證</h3><p>官網註明不能保證指定房間。即使備註「親子兩房靠近」，仍應取得飯店回覆並在入住前再確認。</p><span class="certainty">官方一般規定</span></article>
+      </div>
+    </div></section>
+
+    <section id="vote"><div class="wrap">
+      <h2>請兩位女兒自己選</h2>
+      <p class="lead">每人勾選自己「真的可以接受」的項目。不是越多越好，而是把底線說清楚。</p>
+      <div class="vote-grid">
+        <div class="panel voter" data-person="a"><h3>女兒 A</h3></div>
+        <div class="panel voter" data-person="b"><h3>女兒 B</h3></div>
+      </div>
+    </div></section>
+
+    <section id="ask"><div class="wrap">
+      <h2>訂房前請飯店回答</h2>
+      <ol class="questions">
+        <li>請提供 Soka 一樓兩張沙發加床「實際鋪好」的照片。</li>
+        <li>每張加床的長、寬、床墊厚度各是多少？是沙發原墊還是另加床墊？</li>
+        <li>一樓客廳面向泳池的門能否完全上鎖？窗簾能否完整遮光與遮視線？</li>
+        <li>泳池開放時間為何？其他住客是否可能游經 Soka 門前？</li>
+        <li>若訂 Soka＋Bulan，能否安排在同一泳池區、相鄰或最近距離？請告知最可能的步行時間。</li>
+        <li>兩位未成年青少年單獨入住 Bulan，飯店的訂房與安全規定是否允許？</li>
+      </ol>
+      <p><a class="source" href="https://hoshinoresorts.com/en/hotels/hoshinoyabali/?pc-switcher=1" target="_blank" rel="noreferrer">查看虹夕諾雅峇里島官方房型頁 →</a></p>
+    </div></section>
+  </main>
+  <footer><div class="wrap">資料整理：2026-06-27。房型、定員與床型取自虹夕諾雅官方頁面；「害怕」與「舒適」屬個人感受，網站中的推測已另行標示。照片版權屬原權利人，本頁僅供家庭住宿比較。</div></footer>
+
+  <dialog id="lightbox"><button class="close" aria-label="關閉">×</button><img alt="放大的房型照片"></dialog>
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.toggle('active', x === tab));
+      document.querySelectorAll('.room').forEach(x => x.classList.toggle('active', x.id === tab.dataset.room));
+    }));
+    const dialog = document.querySelector('#lightbox');
+    document.querySelectorAll('[data-full]').forEach(btn => btn.addEventListener('click', () => {
+      dialog.querySelector('img').src = btn.dataset.full; dialog.showModal();
+    }));
+    dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+    const choices = [
+      ['sofa','我可以連續幾晚睡沙發加床'],
+      ['pool','我不介意睡在一樓、靠近長泳池'],
+      ['sounds','我能接受夜晚蟲鳴、水聲與樹影'],
+      ['separate','我可以和姊妹單獨住 Bulan'],
+      ['walk','只要與爸媽的房間很近，我就安心'],
+      ['beds','我比較想要正式的獨立單人床']
+    ];
+    document.querySelectorAll('.voter').forEach(box => {
+      const person = box.dataset.person;
+      choices.forEach(([id,label]) => {
+        const saved = localStorage.getItem(`vote-${person}-${id}`) === '1';
+        box.insertAdjacentHTML('beforeend', `<label class="check"><input type="checkbox" data-id="${id}" ${saved?'checked':''}><span>${label}</span></label>`);
+      });
+      box.insertAdjacentHTML('beforeend','<div class="score"></div>');
+      const update = () => {
+        box.querySelectorAll('input').forEach(i => localStorage.setItem(`vote-${person}-${i.dataset.id}`, i.checked?'1':'0'));
+        const sofaOK = box.querySelector('[data-id="sofa"]').checked && box.querySelector('[data-id="pool"]').checked;
+        const separateOK = box.querySelector('[data-id="separate"]').checked && box.querySelector('[data-id="walk"]').checked;
+        box.querySelector('.score').textContent = sofaOK ? 'Soka 沙發方案：可以接受' : separateOK ? '較適合：女兒住鄰近 Bulan' : '目前需要再討論或問飯店';
+      };
+      box.addEventListener('change', update); update();
+    });
+  </script>
+</body>
+</html>
